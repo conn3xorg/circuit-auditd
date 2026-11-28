@@ -10,7 +10,7 @@ You pick from the rule sets the audit package itself ships, such as PCI DSS or t
 
 ```hcl
 module "auditd" {
-  source = "github.com/conn3xorg/circuit-auditd?ref=v0.2.1"
+  source = "github.com/conn3xorg/circuit-auditd?ref=v0.3.0"
 
   hosts                = { web1 = "203.0.113.10", web2 = "203.0.113.11" }
   ssh_private_key_file = "~/.ssh/id_ed25519"
@@ -169,7 +169,7 @@ The kernel only takes audit control messages from the host's initial PID namespa
 
 ## Requirements
 
-Requires Conn3x v0.6.9 or later and systemd on each host, with a package mirror the host can reach. The kernel must have auditing on, which it does unless it booted with `audit=0`.
+Requires Conn3x v0.39.0 or later and systemd on each host, with a package mirror the host can reach. The kernel must have auditing on, which it does unless it booted with `audit=0`.
 
 ## Tested on
 

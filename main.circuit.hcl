@@ -137,10 +137,15 @@ circuit "auditd" {
   # The kernel only takes audit control messages from the host's first PID
   # namespace, so in a container auditd can't start and rules can't load.
   # There the circuit stops once the files are written.
+  probe "container" {
+    command = "systemd-detect-virt -cq"
+  }
+
   step "running" {
-    command {
-      command = "systemctl start auditd"
-      unless  = "systemd-detect-virt -cq || systemctl is-active -q auditd"
+    only_if = data.conn3x_command.auditd__container[each.key].exit_code != 0
+    service {
+      name  = "auditd"
+      state = "started"
     }
   }
 
